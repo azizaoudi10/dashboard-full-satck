@@ -1,0 +1,28 @@
+{
+  "size": 1,
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "wildcard": {
+            "source": "siade_production*"
+          }
+        },
+        {
+          "match": {
+            "parameters.context": {
+              "query": "Ping"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sort": [
+    {
+      "@timestamp": {
+        "order": "desc"
+      }
+    }
+  ]
+}

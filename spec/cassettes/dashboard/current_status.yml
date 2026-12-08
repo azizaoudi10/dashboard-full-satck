@@ -1,0 +1,135 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://kibana.entreprise.api.gouv.fr:9200/_nodes/http
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - 'elasticsearch-ruby/7.3.0 (RUBY_VERSION: 2.6.2; linux x86_64; Faraday v0.15.4)'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Content-Length:
+      - '440'
+    body:
+      encoding: ASCII-8BIT
+      string: '{"_nodes":{"total":1,"successful":1,"failed":0},"cluster_name":"apientreprise_es","nodes":{"BPVAX6J9TCmPQ8GSJEwTiw":{"name":"wd2","transport_address":"51.91.107.39:9300","host":"51.91.107.39","ip":"51.91.107.39","version":"7.10.1","build_flavor":"default","build_type":"deb","build_hash":"1c34507e66d7db1211f66f3513706fdf548736aa","roles":["data","data_cold","data_content","data_hot","data_warm","ingest","master","ml","remote_cluster_client","transform"],"attributes":{"ml.machine_memory":"33453887488","xpack.installed":"true","transform.node":"true","ml.max_open_jobs":"20"},"http":{"bound_address":["[::]:9200"],"publish_address":"51.91.107.39:9200","max_content_length_in_bytes":104857600}}}}'
+    http_version: 
+  recorded_at: Fri, 19 Feb 2021 10:05:26 GMT
+- request:
+    method: get
+    uri: http://51.91.107.39:9200/_search
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "size": 0,
+          "query": {
+            "bool": {
+              "must": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "gte": "now-1d/d",
+                      "lte": "now/d"
+                    }
+                  }
+                },
+                {
+                  "wildcard": {
+                    "source": "siade_production*"
+                  }
+                },
+                {
+                  "match": {
+                    "parameters.context": {
+                      "query": "Ping"
+                    }
+                  }
+                }
+              ],
+              "must_not": [
+                {
+                  "terms": {
+                    "controller.keyword": [
+                      "api/v2/ping"
+                    ]
+                  }
+                }
+              ],
+              "filter": {
+                "exists": {
+                  "field": "controller"
+                }
+              }
+            }
+          },
+          "aggs": {
+            "group_by_controller": {
+              "terms": {
+                "field": "route.keyword",
+                "size": 100
+              },
+              "aggs": {
+                "agg_by_endpoint": {
+                  "top_hits": {
+                    "_source": {
+                      "includes": [
+                        "path",
+                        "status",
+                        "@timestamp",
+                        "controller"
+                      ]
+                    },
+                    "size": 1,
+                    "sort": [
+                      {
+                        "@timestamp": {
+                          "order": "desc"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+    headers:
+      User-Agent:
+      - 'elasticsearch-ruby/7.3.0 (RUBY_VERSION: 2.6.2; linux x86_64; Faraday v0.15.4)'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Content-Length:
+      - '2038'
+    body:
+      encoding: ASCII-8BIT
+      string: '{"took":12,"timed_out":false,"_shards":{"total":22,"successful":21,"skipped":0,"failed":1,"failures":[{"shard":0,"index":".async-search","node":"BPVAX6J9TCmPQ8GSJEwTiw","reason":{"type":"query_shard_exception","reason":"No
+        mapping found for [@timestamp] in order to sort on","index_uuid":"OwD-OGI8REqXqe7wRKnP9w","index":".async-search"}}]},"hits":{"total":{"value":7556,"relation":"eq"},"max_score":null,"hits":[]},"aggregations":{"group_by_controller":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"api/v3/etablissements_restored#show","doc_count":1228,"agg_by_endpoint":{"hits":{"total":{"value":1228,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"Umu_uXcBm1anegep_yEb","_score":null,"_source":{"path":"/v2/etablissements/41816609600069","controller":"api/v3/etablissements_restored","@timestamp":"2021-02-19T10:05:02.769Z","status":200},"sort":[1613729102769]}]}}},{"key":"api/v2/certificats_qualibat#show","doc_count":820,"agg_by_endpoint":{"hits":{"total":{"value":820,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"U2u_uXcBm1anegep_yEd","_score":null,"_source":{"path":"/v2/certificats_qualibat/48787244200024","controller":"api/v2/certificats_qualibat","@timestamp":"2021-02-19T10:05:03.152Z","status":200},"sort":[1613729103152]}]}}},{"key":"api/v2/conventions_collectives#show","doc_count":816,"agg_by_endpoint":{"hits":{"total":{"value":816,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"Vmu_uXcBm1anegep_yEf","_score":null,"_source":{"path":"/v2/conventions_collectives/82161143100015","controller":"api/v2/conventions_collectives","@timestamp":"2021-02-19T10:05:02.577Z","status":200},"sort":[1613729102577]}]}}},{"key":"api/v2/effectifs_mensuels_entreprise_acoss_covid#show","doc_count":816,"agg_by_endpoint":{"hits":{"total":{"value":816,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"WWu_uXcBm1anegep_yEk","_score":null,"_source":{"path":"/v2/effectifs_mensuels_acoss_covid/2020/02/entreprise/552032534","controller":"api/v2/effectifs_mensuels_entreprise_acoss_covid","@timestamp":"2021-02-19T10:05:02.472Z","status":200},"sort":[1613729102472]}]}}},{"key":"api/v2/effectifs_mensuels_etablissement_acoss_covid#show","doc_count":816,"agg_by_endpoint":{"hits":{"total":{"value":816,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"UGu_uXcBm1anegep_yEZ","_score":null,"_source":{"path":"/v2/effectifs_mensuels_acoss_covid/2020/02/etablissement/55203253400646","controller":"api/v2/effectifs_mensuels_etablissement_acoss_covid","@timestamp":"2021-02-19T10:05:02.474Z","status":200},"sort":[1613729102474]}]}}},{"key":"api/v2/effectifs_annuels_entreprise_acoss_covid#show","doc_count":815,"agg_by_endpoint":{"hits":{"total":{"value":815,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"T2u_uXcBm1anegep_yEZ","_score":null,"_source":{"path":"/v2/effectifs_annuels_acoss_covid/829423052","controller":"api/v2/effectifs_annuels_entreprise_acoss_covid","@timestamp":"2021-02-19T10:05:02.468Z","status":200},"sort":[1613729102468]}]}}},{"key":"api/v3/entreprises_restored#show","doc_count":475,"agg_by_endpoint":{"hits":{"total":{"value":475,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"a2u-uXcBm1anegep3R9c","_score":null,"_source":{"path":"/v2/entreprises/418166096","controller":"api/v3/entreprises_restored","@timestamp":"2021-02-19T10:03:48.918Z","status":200},"sort":[1613729028918]}]}}},{"key":"api/v2/attestations_fiscales_dgfip#show","doc_count":274,"agg_by_endpoint":{"hits":{"total":{"value":274,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"QWu7uXcBm1anegepfxrS","_score":null,"_source":{"path":"/v2/attestations_fiscales_dgfip/391716123","controller":"api/v2/attestations_fiscales_dgfip","@timestamp":"2021-02-19T10:00:07.960Z","status":404},"sort":[1613728807960]}]}}},{"key":"api/v2/entreprises_artisanales#show","doc_count":212,"agg_by_endpoint":{"hits":{"total":{"value":212,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"UGu8uXcBm1anegepTxt1","_score":null,"_source":{"path":"/v2/entreprises_artisanales_cma/301123626","controller":"api/v2/entreprises_artisanales","@timestamp":"2021-02-19T10:01:01.329Z","status":200},"sort":[1613728861329]}]}}},{"key":"api/v2/documents_inpi#actes","doc_count":82,"agg_by_endpoint":{"hits":{"total":{"value":82,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"Rmu8uXcBm1anegepPxvQ","_score":null,"_source":{"path":"/v2/actes_inpi/788242667","controller":"api/v2/documents_inpi","@timestamp":"2021-02-19T10:00:57.285Z","status":504},"sort":[1613728857285]}]}}},{"key":"api/v2/documents_inpi#bilans","doc_count":78,"agg_by_endpoint":{"hits":{"total":{"value":78,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"UGu7uXcBm1anegephxrG","_score":null,"_source":{"path":"/v2/bilans_inpi/788242667","controller":"api/v2/documents_inpi","@timestamp":"2021-02-19T10:00:10.361Z","status":200},"sort":[1613728810361]}]}}},{"key":"api/v2/cotisations_msa#show","doc_count":72,"agg_by_endpoint":{"hits":{"total":{"value":72,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"MGu7uXcBm1anegepcBo0","_score":null,"_source":{"path":"/v2/cotisations_msa/81104725700019","controller":"api/v2/cotisations_msa","@timestamp":"2021-02-19T10:00:04.284Z","status":200},"sort":[1613728804284]}]}}},{"key":"api/v2/cartes_professionnelles_fntp#show","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"O2u7uXcBm1anegepeBoC","_score":null,"_source":{"path":"/v2/cartes_professionnelles_fntp/562077503","controller":"api/v2/cartes_professionnelles_fntp","@timestamp":"2021-02-19T10:00:05.962Z","status":200},"sort":[1613728805962]}]}}},{"key":"api/v2/eligibilites_cotisation_retraite_probtp#show","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"Mmu7uXcBm1anegepcBo4","_score":null,"_source":{"path":"/v2/eligibilites_cotisation_retraite_probtp/43841606700017","controller":"api/v2/eligibilites_cotisation_retraite_probtp","@timestamp":"2021-02-19T10:00:04.353Z","status":200},"sort":[1613728804353]}]}}},{"key":"api/v2/exercices#show","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"HWu7uXcBm1anegepbBpi","_score":null,"_source":{"path":"/v2/exercices/53930425300013","controller":"api/v2/exercices","@timestamp":"2021-02-19T10:00:03.431Z","status":200},"sort":[1613728803431]}]}}},{"key":"api/v2/liasses_fiscales_dgfip#declaration","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"I2u7uXcBm1anegepbBpq","_score":null,"_source":{"path":"/v2/liasses_fiscales_dgfip/2016/declarations/301028346","controller":"api/v2/liasses_fiscales_dgfip","@timestamp":"2021-02-19T10:00:03.159Z","status":200},"sort":[1613728803159]}]}}},{"key":"api/v2/liasses_fiscales_dgfip#dictionnaire","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"HGu7uXcBm1anegepbBpi","_score":null,"_source":{"path":"/v2/liasses_fiscales_dgfip/2016/dictionnaire","controller":"api/v2/liasses_fiscales_dgfip","@timestamp":"2021-02-19T10:00:03.369Z","status":200},"sort":[1613728803369]}]}}},{"key":"api/v2/liasses_fiscales_dgfip#show","doc_count":71,"agg_by_endpoint":{"hits":{"total":{"value":71,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"Jmu7uXcBm1anegepbBpt","_score":null,"_source":{"path":"/v2/liasses_fiscales_dgfip/2016/complete/301028346","controller":"api/v2/liasses_fiscales_dgfip","@timestamp":"2021-02-19T10:00:03.544Z","status":200},"sort":[1613728803544]}]}}},{"key":"api/v2/attestations_agefiph#show","doc_count":70,"agg_by_endpoint":{"hits":{"total":{"value":70,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"H2u7uXcBm1anegepbBpj","_score":null,"_source":{"path":"/v2/attestations_agefiph/48146131700036","controller":"api/v2/attestations_agefiph","@timestamp":"2021-02-19T10:00:03.435Z","status":200},"sort":[1613728803435]}]}}},{"key":"api/v2/certificats_opqibi#show","doc_count":70,"agg_by_endpoint":{"hits":{"total":{"value":70,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"J2u7uXcBm1anegepbBpt","_score":null,"_source":{"path":"/v2/certificats_opqibi/309103877","controller":"api/v2/certificats_opqibi","@timestamp":"2021-02-19T10:00:03.605Z","status":200},"sort":[1613728803605]}]}}},{"key":"api/v2/documents_associations#show","doc_count":70,"agg_by_endpoint":{"hits":{"total":{"value":70,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"XWu7uXcBm1anegepjxqS","_score":null,"_source":{"path":"/v2/documents_associations/77571979202585","controller":"api/v2/documents_associations","@timestamp":"2021-02-19T10:00:11.906Z","status":200},"sort":[1613728811906]}]}}},{"key":"api/v2/extraits_courts_inpi#show","doc_count":70,"agg_by_endpoint":{"hits":{"total":{"value":70,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"L2u7uXcBm1anegepcBoy","_score":null,"_source":{"path":"/v2/extraits_courts_inpi/542065479","controller":"api/v2/extraits_courts_inpi","@timestamp":"2021-02-19T10:00:04.041Z","status":200},"sort":[1613728804041]}]}}},{"key":"api/v2/extraits_rcs_infogreffe#show","doc_count":70,"agg_by_endpoint":{"hits":{"total":{"value":70,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"M2u7uXcBm1anegepcBo6","_score":null,"_source":{"path":"/v2/extraits_rcs_infogreffe/418166096","controller":"api/v2/extraits_rcs_infogreffe","@timestamp":"2021-02-19T10:00:03.961Z","status":200},"sort":[1613728803961]}]}}},{"key":"api/v2/associations#show","doc_count":69,"agg_by_endpoint":{"hits":{"total":{"value":69,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"NWu7uXcBm1anegepdBoZ","_score":null,"_source":{"path":"/v2/associations/W604004799","controller":"api/v2/associations","@timestamp":"2021-02-19T10:00:04.917Z","status":200},"sort":[1613728804917]}]}}},{"key":"api/v2/bilans_entreprises_bdf#show","doc_count":69,"agg_by_endpoint":{"hits":{"total":{"value":69,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"NGu7uXcBm1anegepcBo8","_score":null,"_source":{"path":"/v2/bilans_entreprises_bdf/552032534","controller":"api/v2/bilans_entreprises_bdf","@timestamp":"2021-02-19T10:00:04.511Z","status":200},"sort":[1613728804511]}]}}},{"key":"api/v2/certificats_cnetp#show","doc_count":69,"agg_by_endpoint":{"hits":{"total":{"value":69,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"MWu7uXcBm1anegepcBo2","_score":null,"_source":{"path":"/v2/certificats_cnetp/542036207","controller":"api/v2/certificats_cnetp","@timestamp":"2021-02-19T10:00:03.870Z","status":200},"sort":[1613728803870]}]}}},{"key":"api/v2/certificats_rge_ademe#show","doc_count":69,"agg_by_endpoint":{"hits":{"total":{"value":69,"relation":"eq"},"max_score":null,"hits":[{"_index":"logstash-2021-02","_type":"_doc","_id":"N2u7uXcBm1anegepdBod","_score":null,"_source":{"path":"/v2/certificats_rge_ademe/50044188600016","controller":"api/v2/certificats_rge_ademe","@timestamp":"2021-02-19T10:00:04.845Z","status":206},"sort":[1613728804845]}]}}}]}}}'
+    http_version: 
+  recorded_at: Fri, 19 Feb 2021 10:05:26 GMT
+recorded_with: VCR 5.0.0

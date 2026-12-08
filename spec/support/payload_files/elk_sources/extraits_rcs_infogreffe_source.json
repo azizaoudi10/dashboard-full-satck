@@ -1,0 +1,51 @@
+{
+  "controller": "api/v2/extraits_rcs_infogreffe",
+  "geoip": {
+    "timezone": "Europe/Paris",
+    "ip": "217.182.164.215",
+    "latitude": 48.8582,
+    "country_name": "France",
+    "country_code2": "FR",
+    "continent_code": "EU",
+    "country_code3": "FR",
+    "location": {
+      "lon": 2.3387000000000002,
+      "lat": 48.8582
+    },
+    "longitude": 2.3387000000000002
+  },
+  "method": "GET",
+  "ip": "217.182.164.215",
+  "format": "*/*",
+  "source": "siade_production_production2.entreprise.api.gouv.fr",
+  "api_version": "v2",
+  "type": "siade",
+  "tags": [
+    "request"
+  ],
+  "duration": 4377.88,
+  "path": "/v2/extraits_rcs_infogreffe/418166096",
+  "view": 0.57,
+  "route": "api/v2/extraits_rcs_infogreffe#show",
+  "@timestamp": "2018-05-27T16:00:08.830Z",
+  "domain": "gouv.fr",
+  "user_access": {
+    "access": "allow",
+    "resource": "extraits_rcs",
+    "user": "f5d5cb02-185a-426f-b3f4-99a25ce6cdf4",
+    "jti": "47260a7e-9918-464e-b7da-36c5c6847d8a"
+  },
+  "@version": "1",
+  "host": "production2",
+  "action": "show",
+  "request_id": "c3526805-3d90-4ebb-bcaf-9742e4c0366e",
+  "parameters": {
+    "siren": "418166096",
+    "context": "Ping",
+    "recipient": "SGMAP",
+    "object": "Watchdoge",
+    "token": "[FILTERED]"
+  },
+  "db": 0,
+  "status": 200
+}

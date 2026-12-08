@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["last_calls", "apis_usage"],
+  "properties": {
+    "last_calls": {
+     "$ref": "last_calls.json"
+    },
+    "apis_usage": {
+      "$ref": "apis_usage.json"
+    }
+  }
+}

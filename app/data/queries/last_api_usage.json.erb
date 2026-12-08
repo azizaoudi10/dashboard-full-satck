@@ -1,0 +1,51 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "now-<%= elk_time_range %>",
+              "lte": "now/d"
+            }
+          }
+        },
+        {
+          "wildcard": {
+            "source": "siade_production*"
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "terms": {
+            "controller.keyword": [
+              "api/v1/ping",
+              "api/v2/ping"
+            ]
+          }
+        },
+        {
+          "match": {
+            "parameters.context": {
+              "query": "Ping"
+            }
+          }
+        },
+        {
+          "terms": {
+            "status": [
+              "401",
+              "403"
+            ]
+          }
+        }
+      ],
+      "filter": {
+        "exists": {
+          "field": "controller"
+        }
+      }
+    }
+  }
+}

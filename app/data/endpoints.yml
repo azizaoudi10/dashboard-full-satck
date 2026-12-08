@@ -1,0 +1,436 @@
+# ###############
+# entreprise.data.gouv.fr
+# ###############
+- uname: sirene_1_homepage
+  name: "Page d'accueil"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/'
+
+# ###############
+# API SIRENE
+# ###############
+- uname: sirene_1_full_text
+  name: "Recherche Sirene FullText"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/full_text/faure%20samuel'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_suggestions
+  name: "Recherche Sirene Suggestions"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/suggest/montp'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_siren
+  name: "Recherche Sirene SIREN"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/siren/v1/siren/213105554'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_siret
+  name: "Recherche Sirene SIRET"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/siret/21340172201787'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_rna
+  name: "Recherche Sirene RNA"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/rna/W912007752'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_near_siret
+  name: "Recherche Sirene autour SIRET"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/near_etablissement/21340172201787'
+  http_query: '{ "ping": true }'
+
+- uname: sirene_1_near_geo_json_siret
+  name: "Recherche Sirene autour SIRET (Geo JSON)"
+  provider: sirene
+  api_name: sirene
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/sirene/v1/near_etablissement_geojson/21340172201787'
+  http_query: '{ "ping": true }'
+
+
+# ###############
+# API RNA
+# ###############
+- uname: rna_1_full_text
+  name: "Recherche RNA FullText"
+  provider: rna
+  api_name: rna
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/rna/v1/full_text/ever'
+  http_query: '{ "ping": true }'
+
+- uname: rna_1_id
+  name: "Recherche RNA par ID"
+  provider: rna
+  api_name: rna
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/rna/v1/id/W723009173'
+  http_query: '{ "ping": true }'
+
+- uname: rna_1_SIRET
+  name: "Recherche RNA SIRET"
+  provider: rna
+  api_name: rna
+  api_version: 1
+  ping_period: 5
+  http_path: '/api/rna/v1/siret/81528975600018'
+  http_query: '{ "ping": true }'
+
+# ###############
+# v2
+# ###############
+- uname: apie_2_homepage
+  name: "Page d'accueil"
+  provider: apientreprise
+  api_name: apie
+  api_version: 2
+  ping_period: 1
+  http_path: '/'
+
+- uname: apie_2_bilans_entreprises_bdf
+  name: Bilans Entreprises Banque de France
+  provider: bdf
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/bilans_entreprises_bdf/775670417'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+#- uname: apie_2_etablissements_predecesseur
+#  name: Etablissements Prédécesseur
+#  provider: insee
+#  api_name: apie
+#  api_version: 2
+#  ping_period: 60
+#  http_path: '/v2/etablissements/41816609600069/predecesseur'
+#  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+#- uname: apie_2_etablissements_successeur
+#  name: Etablissements successeur
+#  provider: insee
+#  api_name: apie
+#  api_version: 2
+#  ping_period: 60
+#  http_path: '/v2/etablissements/78414518700133/successeur'
+#  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_liasses_fiscales_dgfip_complete
+  name: Liasses fiscales (complete)
+  provider: dgfip
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/liasses_fiscales_dgfip/2016/complete/301028346'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_liasses_fiscales_dgfip_declaration
+  name: Liasses fiscales (déclaration)
+  provider: dgfip
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/liasses_fiscales_dgfip/2016/declarations/301028346'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_liasses_fiscales_dgfip_dictionnaire
+  name: Liasses fiscales (dictionnaire)
+  provider: dgfip
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/liasses_fiscales_dgfip/2016/dictionnaire'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_cotisations_msa
+  name: Cotisations MSA
+  provider: msa
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/cotisations_msa/81104725700019'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_eligibilites_cotisation_retraite_probtp
+  name: Eligibilité cotisation retraite ProBTP
+  provider: probtp
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/eligibilites_cotisation_retraite_probtp/43841606700017'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+#- uname: apie_2_attestations_cotisation_retraite_probtp
+#  name: Attestations cotisations retraite ProBTP
+#  provider: probtp
+#  api_name: apie
+#  api_version: 2
+#  ping_period: 60
+#  http_path: '/v2/attestations_cotisation_retraite_probtp/39271230300016'
+#  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_entreprises
+  name: Entreprise
+  provider: insee
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/entreprises/418166096'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_extraits_rcs_infogreffe
+  name: Extraits RCS (Infogreffe)
+  provider: infogreffe
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/extraits_rcs_infogreffe/418166096'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_etablissements
+  name: Etablissements
+  provider: insee
+  api_name: apie
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/etablissements/41816609600069'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_exercices_dgfip
+  name: Exercices
+  provider: dgfip
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/exercices/53930425300013'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_attestations_agefiph
+  name: Attestations agefiph
+  provider: agefiph
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/attestations_agefiph/48146131700036'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_attestations_fiscales_dgfip
+  name: Attestations fiscales
+  provider: dgfip
+  api_name: apie
+  api_version: 2
+  ping_period: 15
+  http_path: '/v2/attestations_fiscales_dgfip/391716123'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+#- uname: apie_2_attestations_sociales_acoss
+#  name: Attestations sociales
+#  api_name: apie
+#  provider: acoss
+#  api_version: 2
+#  ping_period: 150
+#  http_path: '/v2/attestations_sociales_acoss/799238639'
+#  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_effectifs_annuels_acoss
+  name: Effectifs annuels
+  api_name: apie
+  provider: acoss
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/effectifs_annuels_acoss_covid/829423052'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_effectifs_mensuels_entreprise_acoss
+  name: Effectifs mensuels (entreprise)
+  api_name: apie
+  provider: acoss
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/effectifs_mensuels_acoss_covid/2020/02/entreprise/552032534'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_effectifs_mensuels_etablissement_acoss
+  name: Effectifs mensuels (établissement)
+  api_name: apie
+  provider: acoss
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/effectifs_mensuels_acoss_covid/2020/02/etablissement/55203253400646'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_conventions_collectives
+  name: Conventions Collectives
+  provider: fabsocial
+  api_name: apie
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/conventions_collectives/82161143100015'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_certificats_qualibat
+  name: Certificats Qualibat
+  provider: qualibat
+  api_name: apie
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/certificats_qualibat/48787244200024'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_certificats_cnetp
+  name: Certificats CNETP
+  provider: cnetp
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/certificats_cnetp/542036207'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_certificats_opqibi
+  name: Certificats OPQIBI
+  provider: opqibi
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/certificats_opqibi/309103877'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_associations_rna
+  name: Associations
+  provider: rna
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/associations/W604004799'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_documents_associations_rna
+  name: Documents associations
+  provider: rna
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/documents_associations/77571979202585'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_extraits_courts_inpi
+  name: Extraits courts INPI
+  provider: inpi
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/extraits_courts_inpi/542065479'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_cartes_professionnelles_fntp
+  name: Cartes professionnelles FNTP
+  provider: fntp
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/cartes_professionnelles_fntp/562077503'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_certificats_rge_ademe
+  name: Certificats RGE ADEME
+  provider: ademe
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/certificats_rge_ademe/50044188600016'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_actes_inpi
+  name: Actes INPI
+  provider: inpi
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/actes_inpi/788242667'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_bilans_inpi
+  name: Bilans INPI
+  provider: inpi
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/bilans_inpi/788242667'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_cma_france
+  name: Entreprises Artisanales CMA France
+  provider: cmafrance
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/entreprises_artisanales_cma/301123626'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_eori
+  name: Immatriculation EORI Douanes
+  provider: douanes
+  api_name: apie
+  api_version: 2
+  ping_period: 60
+  http_path: '/v2/eori_douanes/16002307300010'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+- uname: apie_2_agence_bio
+  name: Certifications BIO
+  provider: agencebio
+  api_name: apie
+  api_version: 2
+  ping_period: 5
+  http_path: '/v2/certificats_agence_bio/48311105000025'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge" }'
+
+# ###############
+# v3
+# ###############
+- uname: apie_3_etablissements
+  name: Etablissements (INSEE v3)
+  provider: insee
+  api_name: apie
+  api_version: 3
+  ping_period: 5
+  http_path: '/v2/etablissements/41816609600069'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge", "with_insee_v3": "true" }'
+
+- uname: apie_3_entreprises
+  name: Entreprise (INSEE v3)
+  provider: insee
+  api_name: apie
+  api_version: 3
+  ping_period: 60
+  http_path: '/v2/entreprises/418166096'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP", "object": "Watchdoge", "with_insee_v3": "true" }'

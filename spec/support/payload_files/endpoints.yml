@@ -1,0 +1,17 @@
+- uname: apie_2_certificats_qualibat
+  name: Certificat Qualibat
+  api_name: apie
+  api_version: 2
+  provider: qualibat
+  ping_period: 60
+  http_path: '/v2/certificats_qualibat/33592022900036'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP" }'
+
+- uname: apie_2_eligibilites_cotisation_retraite_probtp
+  name: Eligibilité cotisations retraite ProBTP
+  api_name: apie
+  api_version: 2
+  provider: probtp
+  ping_period: 5
+  http_path: '/v2/eligibilites_cotisation_retraite_probtp/73582032600040'
+  http_query: '{ "context": "Ping", "recipient": "SGMAP" }'

@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider_name", "endpoints_availability_history"],
+        "properties": {
+          "provider_name": {
+            "type": "string",
+            "title": "The provider_name"
+          },
+          "endpoints_availability_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["uname", "name", "provider", "api_version", "sla", "timezone", "provider_name", "availability_history"],
+              "properties": {
+                "uname": {
+                  "type": "string",
+                  "title": "The unique name of the endpoint",
+                  "pattern": "^\\S*$"
+                },
+                "name": {
+                  "type": "string",
+                  "title": "The endpoint name"
+                },
+                "provider": {
+                  "type": "string",
+                  "title": "The data provider of the endpoint"
+                },
+                "api_version": {
+                  "type": "integer",
+                  "title": "The api_version",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "sla": {
+                  "type": "number",
+                  "title": "The endpoint disponibility in %",
+                  "minimun": 0,
+                  "maximum": 100
+                },
+                "timezone": {
+                  "type": "string",
+                  "title": "The Timezone of the availability time",
+                  "pattern": "Europe/Paris"
+                },
+                "provider_name": {
+                  "type": [null, "string"],
+                  "title": "data source name (can be null)"
+                },
+                "availability_history": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "title": "Array of array for Visavail lib: [date_from, value, date_to]",
+                    "description": "This does not test availability_history integrity go to spec for that",
+                    "items": [
+                      {
+                        "type": "string",
+                        "title": "'from' date of the interval",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}.\\d{2}:\\d{2}:\\d{2}"
+                      },
+                      {
+                        "type": "integer",
+                        "title": "HTTP Codes for Visavail display",
+                        "enum": [200, 206, 212, 500, 512]
+                      },
+                      {
+                        "type": "string",
+                        "title": "'to' date of the interval",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}.\\d{2}:\\d{2}:\\d{2}"
+                      }
+                    ],
+                    "additionalItems": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
