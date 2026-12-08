@@ -15,13 +15,19 @@ test:
   <<: *defaults
 
 production:
-  database: watchdoge_production
   <<: *defaults
+  database: watchdoge_production
+  username: watchdoge_production
+  password: <%= ENV['DATABASE_PASSWORD'] %>
 
 sandbox:
-  database: watchdoge_sandbox
   <<: *defaults
+  database: watchdoge_sandbox
+  username: watchdoge_sandbox
+  password: <%= ENV['DATABASE_PASSWORD'] %>
 
 staging:
-  database: watchdoge_staging
   <<: *defaults
+  database: watchdoge_staging
+  username: watchdoge_staging
+  password: <%= ENV['DATABASE_PASSWORD'] %>

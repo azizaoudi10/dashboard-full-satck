@@ -6,14 +6,14 @@
         {
           "range": {
             "@timestamp": {
-              "gte": "now-<%= @period %>"
+              "gte": <%= "now-#{@period}".to_json %>
             }
           }
         },
         {
           "term": {
             "controller.keyword": {
-              "value": "<%= @endpoint %>"
+              "value": <%= @endpoint.to_s.to_json %>
             }
           }
         }

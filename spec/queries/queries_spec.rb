@@ -33,5 +33,14 @@ describe 'Elk queries' do
       expect(json.class).to be(Hash)
     end
   end
+
+  context 'with user input containing quotes' do
+    it 'keeps the input inside the value' do
+      @period = '6M'
+      @endpoint = 'x","boost":"7'
+      query = JSON.parse(ERB.new(File.read('app/data/queries/provider_availability.json.erb')).result(binding))
+      expect(query['query']['bool']['must'][1]['term']['controller.keyword']).to eq('value' => @endpoint)
+    end
+  end
 end
 # rubocop:enable RSpec/DescribeClass

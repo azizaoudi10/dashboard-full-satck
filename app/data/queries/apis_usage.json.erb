@@ -14,7 +14,7 @@
         {
           "term": {
             "user_access.jti": {
-              "value": "<%= jti %>"
+              "value": <%= jti.to_s.to_json %>
             }
           }
         }

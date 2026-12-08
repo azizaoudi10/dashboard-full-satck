@@ -5,7 +5,7 @@ require 'mina/rbenv'
 require 'mina/whenever'
 require 'colorize'
 
-ENV['domain'] ||= 'watchdoge.entreprise.api.gouv.fr'
+ENV['domain'] || raise('domain is required, e.g. domain=server.example.com')
 ENV['to'] ||= 'sandbox'
 %w[sandbox production].include?(ENV['to']) || raise("target environment (#{ENV['to']}) not in the list")
 
@@ -20,7 +20,7 @@ set :rails_env, ENV['to']
 
 set :forward_agent, true
 set :port, 22
-set :repository, 'git@github.com:etalab/watchdoge_apientreprise.git'
+set :repository, 'git@github.com:azizaoudi10/dashboard-full-satck.git'
 
 branch = ENV['branch'] ||
   begin
